@@ -1,0 +1,17 @@
+<mujoco model="floating_dummy_root">
+  <option timestep="0.002"/>
+  <worldbody>
+    <body name="dummy_root" pos="0 0 0.4">
+      <body name="torso" pos="0 0 0.1">
+        <freejoint name="root_free"/>
+        <inertial pos="0 0 0" mass="2.0" diaginertia="0.02 0.02 0.02"/>
+        <geom name="torso_geom" type="box" size="0.15 0.1 0.08"/>
+        <body name="leg" pos="0 0 -0.15">
+          <joint name="hip" type="hinge" axis="0 1 0" limited="true" range="-0.5 0.5"/>
+          <inertial pos="0 0 -0.05" mass="0.3" diaginertia="0.002 0.002 0.002"/>
+          <geom name="leg_geom" type="capsule" fromto="0 0 0 0 0 -0.15" size="0.025"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

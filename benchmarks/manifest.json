@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated external Tier 2-4 robot benchmarks for mjcf-doctor regression testing (downloaded into gitignored benchmarks/downloads/).",
+  "benchmarks": [
+    {
+      "id": "so101_urdf",
+      "tier": 2,
+      "repo": "https://github.com/TheRobotStudio/SO-ARM100.git",
+      "dest": "so_arm100",
+      "sparse_paths": [
+        "Simulation/SO101"
+      ],
+      "entrypoint": "so_arm100/Simulation/SO101/so101_new_calib.urdf",
+      "format": "urdf",
+      "convex_decomp": false,
+      "notes": "Real tabletop arm. Evaluate selected adjacent overlaps without changing actuator dynamics.",
+      "revision": "141aea7bcac2744d92998e30268c413202a56f96",
+      "sha256": "3a65d2d35e68a8d2f0c2cc176d19b884506543c93ba72980145b80abe276022c"
+    },
+    {
+      "id": "franka_panda",
+      "tier": 3,
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "dest": "mujoco_menagerie",
+      "sparse_paths": [
+        "franka_emika_panda"
+      ],
+      "entrypoint": "mujoco_menagerie/franka_emika_panda/panda.xml",
+      "format": "mjcf",
+      "convex_decomp": true,
+      "notes": "Arm and gripper with a home pose and non-convex finger meshes. Verify inertia preservation.",
+      "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+      "sha256": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b"
+    },
+    {
+      "id": "unitree_go2",
+      "tier": 4,
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "dest": "mujoco_menagerie",
+      "sparse_paths": [
+        "unitree_go2"
+      ],
+      "entrypoint": "mujoco_menagerie/unitree_go2/go2.xml",
+      "format": "mjcf",
+      "convex_decomp": true,
+      "notes": "Floating quadruped with a standing keyframe and version-sensitive Warp margins.",
+      "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+      "sha256": "50adb09a4365293e2acdaf2010ae35a82b0f09fea18ae51806fef91e310ed04a"
+    },
+    {
+      "id": "unitree_g1",
+      "tier": 4,
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "dest": "mujoco_menagerie",
+      "sparse_paths": [
+        "unitree_g1"
+      ],
+      "entrypoint": "mujoco_menagerie/unitree_g1/g1_with_hands.xml",
+      "format": "mjcf",
+      "convex_decomp": false,
+      "notes": "High-DOF floating-base humanoid (~49 DOF, 49 meshes, implicitfast).",
+      "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+      "sha256": "a6d88c9efde50e9715c71e590ce1a8d3515a0099df7f36e62add8204dae758ad"
+    },
+    {
+      "id": "ur5e",
+      "tier": 3,
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "dest": "mujoco_menagerie",
+      "sparse_paths": [
+        "universal_robots_ur5e"
+      ],
+      "entrypoint": "mujoco_menagerie/universal_robots_ur5e/ur5e.xml",
+      "format": "mjcf",
+      "convex_decomp": true,
+      "notes": "Classic 6-DOF industrial manipulator with 20 meshes.",
+      "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+      "sha256": "2311486b7d013caa5db76d0abe46b5b235642c7baf3b91fbb7dbd93048774fa5"
+    },
+    {
+      "id": "shadow_hand",
+      "tier": 3,
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie.git",
+      "dest": "mujoco_menagerie",
+      "sparse_paths": [
+        "shadow_hand"
+      ],
+      "entrypoint": "mujoco_menagerie/shadow_hand/right_hand.xml",
+      "format": "mjcf",
+      "convex_decomp": false,
+      "notes": "Dexterous hand. Baseline contact-acceleration warning case.",
+      "revision": "c78175e250ba36b0c131b8886bdce64eb77bb22a",
+      "sha256": "ac14d09dd12b62c3ca62233d0ac646101cc718146dda76e26d0b993a91abf399"
+    },
+    {
+      "id": "unitree_go1_ros",
+      "tier": 4,
+      "repo": "https://github.com/unitreerobotics/unitree_ros.git",
+      "dest": "unitree_ros",
+      "sparse_paths": [
+        "robots/go1_description"
+      ],
+      "entrypoint": "unitree_ros/robots/go1_description/urdf/go1.urdf",
+      "format": "urdf",
+      "package_paths": {
+        "go1_description": "unitree_ros/robots/go1_description"
+      },
+      "convex_decomp": false,
+      "notes": "Real ROS URDF with 21 package://go1_description/meshes/*.dae visual URIs and primitive collisions.",
+      "revision": "42af0795621533717003885bdcbe1c88266a1ce4",
+      "sha256": "8c4c22e581b549027c1918259627bb5172afdf56ab970814b0c6f62ecf5604ff"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<mujoco model="rotor">
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="wheel">
+      <joint name="spin" type="hinge" axis="0 0 1" damping="0" armature="0"/>
+      <geom name="disc" type="cylinder" size="0.02 0.005" mass="0.08"/>
+    </body>
+  </worldbody>
+</mujoco>

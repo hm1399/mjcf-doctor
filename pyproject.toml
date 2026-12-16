@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mjcf-doctor"
+dynamic = ["version"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+description = "Inspect URDF and MJCF models, compare motion and diagnose MuJoCo Warp compatibility."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mujoco>=3.17.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "trimesh>=4.5.0",
+    "coacd>=1.0.0",
+]
+
+[project.optional-dependencies]
+warp = ["mujoco==4.1.0", "mujoco-warp==4.1.0", "warp-lang==1.20.1"]
+
+[project.scripts]
+mjcf-doctor = "mjcf_doctor.cli:main"
+mjcf-doctor-mcp = "mjcf_doctor.mcp_server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.15.0",
+]
+
+[tool.hatch.version]
+path = "src/mjcf_doctor/version.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/docs", "/benchmarks/fetch.py", "/benchmarks/manifest.json", "/SKILL.md", "/README.md", "/LICENSE", "/CHANGELOG.md", "/CONTRIBUTING.md", "/uv.lock"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mjcf_doctor"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"SKILL.md" = "mjcf_doctor/SKILL.md"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "benchmarks"]
+extend-exclude = [
+    "benchmarks/downloads",
+    "outputs",
+    "mjcf_doctor_out",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mjcf_doctor"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+    "unit: fast deterministic unit tests (loader, rules, reports, mcp)",
+    "smoke: headless MuJoCo physics smoke tests on local fixtures",
+    "benchmark: regression tests on external robot models in benchmarks/downloads/",
+]

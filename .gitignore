@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local test assets / downloaded benchmarks / generated outputs
+.cache/
+third_party/
+benchmarks/downloads/
+outputs/
+out/
+mjcf_doctor_out/
+*.mp4
+*.log
+
+# Secrets & OS
+.env
+.env.*
+secrets.local.json
+.DS_Store
+MUJOCO_LOG.TXT
